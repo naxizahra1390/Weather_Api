@@ -30,9 +30,3 @@ def get_city_by_id(db : Session, city_id : int):
     return city
 
 
-def get_id_city(db : Session, city : str):
-    id_city = (db.query(City).filter(City.name==city).first())
-
-    if id_city is None:
-        return None
-    return id_city

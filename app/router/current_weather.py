@@ -1,7 +1,5 @@
 from fastapi import APIRouter,HTTPException,Depends,status
 from sqlalchemy.orm import Session
-from app.services.sun_service import get_sun_times
-from .city import get_city_by_id
 
 from app.crud import current_weather as weather_crud
 import app.schemas as schemas

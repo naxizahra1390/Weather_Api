@@ -10,7 +10,7 @@ def create_forecasts(db : Session, forecast : schemas.ForecastCreate):
     
     for f in forecasts:
         if f.forecast_date < today :
-            db.delete(forecast)
+            db.delete(f)
     db.commit()
 
     forecasts = get_forecasts_by_city_id(db=db, city_id=forecast.city_id)
@@ -30,7 +30,7 @@ def create_forecasts(db : Session, forecast : schemas.ForecastCreate):
             weather = forecast.weather,
             temperature = forecast.temperature,
             forecast_date = new_date,
-            day = new_date.strftime("%A")
+            day = new_date.strftime("%a")
         
         )
     
